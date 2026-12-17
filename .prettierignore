@@ -1,0 +1,2 @@
+# Prettier ya ignora lo que esta en .gitignore.
+pnpm-lock.yaml

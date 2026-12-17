@@ -1,15 +1,24 @@
-import type { CSSProperties } from "react";
 import Link from "next/link";
+import { metadatosDePagina } from "@/lib/metadatos";
 
-// Alturas de las barras del panel decorativo del hero.
-const BARRAS = [42, 58, 51, 73, 66, 88, 79, 96];
+export const metadata = metadatosDePagina({
+  titulo: "Cauce — Analítica operativa para equipos que deciden a diario",
+  absoluto: true,
+  descripcion:
+    "Cauce conecta tus fuentes de datos y entrega métricas de operación listas para usar. Sitio de demostración con contenido ficticio.",
+  ruta: "/",
+});
+
+// Barras del panel decorativo del hero; sus alturas están en globals.css
+// (.grafico__barra) para que la CSP no tenga que permitir estilos en línea.
+const BARRAS = 8;
 
 export default function Inicio() {
   return (
     <>
       <section className="hero">
         <div className="contenedor hero__interior">
-          <div className="hero__texto" data-revelar>
+          <div className="hero__texto">
             <p className="antetitulo">Plataforma de analítica operativa</p>
             <h1>Tus datos dejan de vivir en hojas de cálculo.</h1>
             <p className="entradilla">
@@ -27,7 +36,7 @@ export default function Inicio() {
             <p className="hero__nota">Sin tarjeta. Prueba de 14 días con tus propios datos.</p>
           </div>
 
-          <div className="hero__visual" data-revelar aria-hidden="true">
+          <div className="hero__visual" aria-hidden="true">
             <div className="panel">
               <div className="panel__barra">
                 <span />
@@ -51,15 +60,14 @@ export default function Inicio() {
                   </div>
                 </div>
                 <div className="grafico">
-                  {BARRAS.map((altura, indice) => (
+                  {Array.from({ length: BARRAS }, (_, indice) => (
                     <div
-                      key={altura}
+                      key={indice}
                       className={
-                        indice === BARRAS.length - 1
+                        indice === BARRAS - 1
                           ? "grafico__barra grafico__barra--activa"
                           : "grafico__barra"
                       }
-                      style={{ "--altura": `${altura}%` } as CSSProperties}
                     />
                   ))}
                 </div>
@@ -93,8 +101,8 @@ export default function Inicio() {
             <p className="antetitulo">Por qué Cauce</p>
             <h2>Tres problemas que resolvemos el primer mes</h2>
             <p className="entradilla">
-              No vendemos un lienzo en blanco. Llegamos con los indicadores del sector ya
-              modelados y los ajustamos a cómo trabaja tu equipo.
+              No vendemos un lienzo en blanco. Llegamos con los indicadores del sector ya modelados
+              y los ajustamos a cómo trabaja tu equipo.
             </p>
           </header>
 
@@ -107,8 +115,8 @@ export default function Inicio() {
               </div>
               <h3>Una sola fuente de verdad</h3>
               <p>
-                Conectores para ERP, CRM, almacén y hojas de cálculo. Los datos se unifican con
-                el mismo criterio, así que ventas y operaciones dejan de discutir sobre las cifras.
+                Conectores para ERP, CRM, almacén y hojas de cálculo. Los datos se unifican con el
+                mismo criterio, así que ventas y operaciones dejan de discutir sobre las cifras.
               </p>
             </article>
 
@@ -121,7 +129,7 @@ export default function Inicio() {
               </div>
               <h3>Alertas que llegan a tiempo</h3>
               <p>
-                Umbrales por proceso y aviso en Slack o correo cuando algo se desvia. El turno de
+                Umbrales por proceso y aviso en Slack o correo cuando algo se desvía. El turno de
                 noche se entera del problema sin esperar al informe de la mañana.
               </p>
             </article>
@@ -145,7 +153,7 @@ export default function Inicio() {
       <section className="seccion seccion--alterna">
         <div className="contenedor">
           <header className="seccion__cabecera" data-revelar>
-            <p className="antetitulo">Como funciona</p>
+            <p className="antetitulo">Cómo funciona</p>
             <h2>De la primera llamada al primer panel</h2>
           </header>
 
@@ -172,9 +180,7 @@ export default function Inicio() {
             <li className="paso" data-revelar>
               <span className="paso__numero">4</span>
               <h3>Adopción</h3>
-              <p>
-                Formación, plantillas y acompañamiento durante los dos primeros cierres de mes.
-              </p>
+              <p>Formación, plantillas y acompañamiento durante los dos primeros cierres de mes.</p>
             </li>
           </ol>
         </div>
@@ -227,7 +233,7 @@ export default function Inicio() {
         <div className="contenedor cta__interior" data-revelar>
           <div>
             <h2>Vemos tus datos en una llamada de 30 minutos</h2>
-            <p>Sin presentación generica: trabajamos sobre un proceso real tuyo.</p>
+            <p>Sin presentación genérica: trabajamos sobre un proceso real tuyo.</p>
           </div>
           <Link className="boton boton--claro" href="/contacto">
             Reservar una demo

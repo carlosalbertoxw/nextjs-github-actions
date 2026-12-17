@@ -15,7 +15,7 @@ export function Pie() {
           </div>
 
           <div>
-            <h3 className="pie__titulo">Producto</h3>
+            <h2 className="pie__titulo">Producto</h2>
             <ul className="pie__lista">
               <li>
                 <Link href="/servicios">Servicios</Link>
@@ -33,7 +33,7 @@ export function Pie() {
           </div>
 
           <div>
-            <h3 className="pie__titulo">Compañía</h3>
+            <h2 className="pie__titulo">Compañía</h2>
             <ul className="pie__lista">
               <li>
                 <Link href="/#confianza">Clientes</Link>
@@ -48,7 +48,7 @@ export function Pie() {
           </div>
 
           <div>
-            <h3 className="pie__titulo">Contacto</h3>
+            <h2 className="pie__titulo">Contacto</h2>
             <ul className="pie__lista">
               <li>
                 <a href="mailto:hola@cauce.example">hola@cauce.example</a>

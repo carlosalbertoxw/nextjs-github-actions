@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { normalizar } from "@/lib/rutas";
 import { Marca } from "./marca";
 
 const ENLACES = [
@@ -12,9 +13,6 @@ const ENLACES = [
   { href: "/casos", texto: "Casos" },
   { href: "/contacto", texto: "Contacto" },
 ];
-
-// Con trailingSlash activado las rutas llegan como "/precios/"; la raiz se queda en "/".
-const normalizar = (ruta: string) => ruta.replace(/\/+$/, "") || "/";
 
 export function Cabecera() {
   const [abierta, setAbierta] = useState(false);
@@ -71,10 +69,7 @@ export function Cabecera() {
             <ul className="nav__lista">
               {ENLACES.map((enlace) => (
                 <li key={enlace.href}>
-                  <Link
-                    href={enlace.href}
-                    aria-current={ruta === enlace.href ? "page" : undefined}
-                  >
+                  <Link href={enlace.href} aria-current={ruta === enlace.href ? "page" : undefined}>
                     {enlace.texto}
                   </Link>
                 </li>

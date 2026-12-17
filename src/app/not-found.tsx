@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+// Sin URL canónica: la 404 se sirve en cualquier ruta desconocida. El noindex
+// viene del layout.
 export const metadata: Metadata = {
   title: "Página no encontrada",
-  robots: { index: false },
 };
 
 // Con `output: export` esta página se compila a out/404.html, que es justo el
@@ -15,8 +16,8 @@ export default function NoEncontrada() {
         <p className="antetitulo">Error 404</p>
         <h1>Esta página no existe</h1>
         <p className="entradilla">
-          El enlace puede estar mal escrito o el contenido haberse movido. GitHub Pages sirve
-          este archivo automáticamente para cualquier ruta desconocida.
+          El enlace puede estar mal escrito o el contenido haberse movido. GitHub Pages sirve este
+          archivo automáticamente para cualquier ruta desconocida.
         </p>
         <div className="hero__acciones">
           <Link className="boton boton--primario" href="/">

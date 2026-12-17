@@ -4,22 +4,32 @@
   "private": true,
   "license": "MIT",
   "packageManager": "pnpm@11.10.0",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "eslint"
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "next": "^16.4.5",
+    "next": "^16.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^10.14.0",
-    "eslint-config-next": "^16.4.5",
-    "typescript": "^6.0.3"
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.2",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

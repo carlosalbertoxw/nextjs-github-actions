@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { FormularioContacto } from "@/components/formulario-contacto";
+import { metadatosDePagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Contacto",
-  description:
+export const metadata = metadatosDePagina({
+  titulo: "Contacto",
+  descripcion:
     "Formulario de contacto de demostración, datos de la oficina y preguntas frecuentes. Contenido ficticio.",
-};
+  ruta: "/contacto/",
+});
 
 const FAQ = [
   {

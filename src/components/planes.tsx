@@ -9,17 +9,72 @@ import { useState } from "react";
 
 type Periodo = "mensual" | "anual";
 
+type Plan = {
+  nombre: string;
+  descripcion: string;
+  insignia?: string;
+  destacado?: boolean;
+  // Los planes sin importe muestran un texto fijo y su propia nota.
+  importes?: Record<Periodo, number>;
+  precioTexto?: string;
+  nota?: string;
+  cta: { texto: string; clase: string };
+  caracteristicas: string[];
+};
+
+const PLANES: Plan[] = [
+  {
+    nombre: "Inicio",
+    descripcion: "Para un equipo que empieza a medir en serio.",
+    importes: { mensual: 290, anual: 232 },
+    cta: { texto: "Empezar prueba", clase: "boton--fantasma" },
+    caracteristicas: [
+      "Hasta 10 usuarios",
+      "5 conectores",
+      "Paneles ilimitados",
+      "Actualización diaria de datos",
+      "Soporte por correo",
+    ],
+  },
+  {
+    nombre: "Equipo",
+    descripcion: "Cuando varias áreas dependen de los mismos números.",
+    insignia: "El más contratado",
+    destacado: true,
+    importes: { mensual: 740, anual: 592 },
+    cta: { texto: "Pedir una demo", clase: "boton--primario" },
+    caracteristicas: [
+      "Hasta 50 usuarios",
+      "20 conectores",
+      "Modelado de indicadores incluido",
+      "Actualización cada hora",
+      "Alertas en Slack y Teams",
+      "Canal de soporte compartido",
+    ],
+  },
+  {
+    nombre: "Corporativo",
+    descripcion: "Varias sedes, auditoría y requisitos propios.",
+    precioTexto: "A medida",
+    nota: "Contrato anual",
+    cta: { texto: "Hablar con ventas", clase: "boton--fantasma" },
+    caracteristicas: [
+      "Usuarios ilimitados",
+      "Conectores a medida",
+      "Actualización en tiempo real",
+      "Inicio de sesión único (SSO)",
+      "Registro de auditoría",
+      "Acuerdo de nivel de servicio firmado",
+    ],
+  },
+];
+
 const formateador = new Intl.NumberFormat("es-ES");
 
-const IMPORTES = {
-  inicio: { mensual: 290, anual: 232 },
-  equipo: { mensual: 740, anual: 592 },
-} as const;
-
-const NOTA = {
+const NOTA: Record<Periodo, string> = {
   mensual: "Facturado mensualmente",
   anual: "Facturado anualmente · 20 % de descuento",
-} as const;
+};
 
 export function Planes() {
   const [periodo, setPeriodo] = useState<Periodo>("mensual");
@@ -38,8 +93,8 @@ export function Planes() {
           <p className="antetitulo">Precios</p>
           <h1>Precio público, sin llamada previa</h1>
           <p className="entradilla">
-            Todos los planes incluyen paneles ilimitados y actualizaciones. Cifras ficticias,
-            solo para la demo.
+            Todos los planes incluyen paneles ilimitados y actualizaciones. Cifras ficticias, solo
+            para la demo.
           </p>
 
           <div className="conmutador" role="group" aria-label="Periodo de facturación">
@@ -54,69 +109,39 @@ export function Planes() {
       <section className="seccion seccion--sin-tope">
         <div className="contenedor">
           <div className="rejilla rejilla--3 rejilla--planes">
-            <article className="plan" data-revelar>
-              <h2 className="plan__nombre">Inicio</h2>
-              <p className="plan__descripcion">Para un equipo que empieza a medir en serio.</p>
-              <p className="plan__precio">
-                <span className="plan__moneda">€</span>
-                <span>{formateador.format(IMPORTES.inicio[periodo])}</span>
-                <span className="plan__periodo">/ mes</span>
-              </p>
-              <p className="plan__nota">{NOTA[periodo]}</p>
-              <Link className="boton boton--fantasma boton--bloque" href="/contacto">
-                Empezar prueba
-              </Link>
-              <ul className="lista-marcas">
-                <li>Hasta 10 usuarios</li>
-                <li>5 conectores</li>
-                <li>Paneles ilimitados</li>
-                <li>Actualización diaria de datos</li>
-                <li>Soporte por correo</li>
-              </ul>
-            </article>
+            {PLANES.map((plan) => (
+              <article
+                key={plan.nombre}
+                className={plan.destacado ? "plan plan--destacado" : "plan"}
+                data-revelar
+              >
+                {plan.insignia && <p className="plan__insignia">{plan.insignia}</p>}
+                <h2 className="plan__nombre">{plan.nombre}</h2>
+                <p className="plan__descripcion">{plan.descripcion}</p>
 
-            <article className="plan plan--destacado" data-revelar>
-              <p className="plan__insignia">El más contratado</p>
-              <h2 className="plan__nombre">Equipo</h2>
-              <p className="plan__descripcion">
-                Cuando varias áreas dependen de los mismos números.
-              </p>
-              <p className="plan__precio">
-                <span className="plan__moneda">€</span>
-                <span>{formateador.format(IMPORTES.equipo[periodo])}</span>
-                <span className="plan__periodo">/ mes</span>
-              </p>
-              <p className="plan__nota">{NOTA[periodo]}</p>
-              <Link className="boton boton--primario boton--bloque" href="/contacto">
-                Pedir una demo
-              </Link>
-              <ul className="lista-marcas">
-                <li>Hasta 50 usuarios</li>
-                <li>20 conectores</li>
-                <li>Modelado de indicadores incluido</li>
-                <li>Actualización cada hora</li>
-                <li>Alertas en Slack y Teams</li>
-                <li>Canal de soporte compartido</li>
-              </ul>
-            </article>
+                {plan.importes ? (
+                  <p className="plan__precio">
+                    <span className="plan__moneda">€</span>
+                    <span>{formateador.format(plan.importes[periodo])}</span>
+                    <span className="plan__periodo">/ mes</span>
+                  </p>
+                ) : (
+                  <p className="plan__precio plan__precio--texto">{plan.precioTexto}</p>
+                )}
 
-            <article className="plan" data-revelar>
-              <h2 className="plan__nombre">Corporativo</h2>
-              <p className="plan__descripcion">Varias sedes, auditoría y requisitos propios.</p>
-              <p className="plan__precio plan__precio--texto">A medida</p>
-              <p className="plan__nota">Contrato anual</p>
-              <Link className="boton boton--fantasma boton--bloque" href="/contacto">
-                Hablar con ventas
-              </Link>
-              <ul className="lista-marcas">
-                <li>Usuarios ilimitados</li>
-                <li>Conectores a medida</li>
-                <li>Actualización en tiempo real</li>
-                <li>Inicio de sesión único (SSO)</li>
-                <li>Registro de auditoría</li>
-                <li>Acuerdo de nivel de servicio firmado</li>
-              </ul>
-            </article>
+                <p className="plan__nota">{plan.nota ?? NOTA[periodo]}</p>
+
+                <Link className={`boton ${plan.cta.clase} boton--bloque`} href="/contacto">
+                  {plan.cta.texto}
+                </Link>
+
+                <ul className="lista-marcas">
+                  {plan.caracteristicas.map((caracteristica) => (
+                    <li key={caracteristica}>{caracteristica}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>

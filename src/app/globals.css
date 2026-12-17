@@ -206,14 +206,18 @@ svg {
   border-radius: 99px;
 }
 
-/* Aparicion progresiva al hacer scroll (se desactiva si el usuario lo pide) */
-[data-revelar] {
+/* Aparicion progresiva al hacer scroll (se desactiva si el usuario lo pide).
+   Solo se oculta cuando hay JavaScript (clase .js en <html>, que pone un script
+   en el <head>): si el JS no llega a ejecutarse, el contenido se ve igual. */
+.js [data-revelar] {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
 }
 
-[data-revelar].es-visible {
+.js [data-revelar].es-visible {
   opacity: 1;
   transform: none;
 }
@@ -223,7 +227,7 @@ svg {
     scroll-behavior: auto;
   }
 
-  [data-revelar] {
+  .js [data-revelar] {
     opacity: 1;
     transform: none;
     transition: none;
@@ -246,7 +250,10 @@ svg {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
 }
 
 .boton:active {
@@ -394,7 +401,9 @@ svg {
   margin-inline: auto;
   background: var(--texto);
   border-radius: 2px;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .nav-toggle__icono::before,
@@ -483,8 +492,7 @@ svg {
 .hero {
   padding-block: clamp(3rem, 6vw, 5.5rem);
   background:
-    radial-gradient(60rem 30rem at 15% -10%, var(--marca-suave), transparent 60%),
-    var(--fondo);
+    radial-gradient(60rem 30rem at 15% -10%, var(--marca-suave), transparent 60%), var(--fondo);
 }
 
 .hero__interior {
@@ -574,6 +582,40 @@ svg {
   height: var(--altura);
   background: color-mix(in srgb, var(--marca) 28%, transparent);
   border-radius: 5px 5px 2px 2px;
+}
+
+/* Alturas de las barras. Viven aqui, y no en atributos style, para que la CSP
+   no tenga que permitir estilos en linea. */
+.grafico__barra:nth-child(1) {
+  --altura: 42%;
+}
+
+.grafico__barra:nth-child(2) {
+  --altura: 58%;
+}
+
+.grafico__barra:nth-child(3) {
+  --altura: 51%;
+}
+
+.grafico__barra:nth-child(4) {
+  --altura: 73%;
+}
+
+.grafico__barra:nth-child(5) {
+  --altura: 66%;
+}
+
+.grafico__barra:nth-child(6) {
+  --altura: 88%;
+}
+
+.grafico__barra:nth-child(7) {
+  --altura: 79%;
+}
+
+.grafico__barra:nth-child(8) {
+  --altura: 96%;
 }
 
 .grafico__barra--activa {
@@ -1386,25 +1428,41 @@ svg {
 }
 
 @media (max-width: 760px) {
-  .nav-toggle {
-    display: block;
+  /* Sin JavaScript el menu se muestra desplegado bajo la marca y la cabecera
+     deja de ser fija, para que no tape media pantalla al hacer scroll. */
+  .cabecera {
+    position: relative;
   }
 
   .nav {
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+  }
+
+  /* Con JavaScript es un desplegable que abre el boton. */
+  .js .cabecera {
+    position: sticky;
+  }
+
+  .js .nav-toggle {
+    display: block;
+  }
+
+  .js .nav {
     position: absolute;
     inset-inline: 0;
     top: 100%;
     display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
     padding: 1rem 1.25rem 1.5rem;
     background: var(--fondo);
     border-bottom: 1px solid var(--borde);
     box-shadow: var(--sombra);
   }
 
-  .nav.es-abierta {
+  .js .nav.es-abierta {
     display: flex;
   }
 
@@ -1426,6 +1484,7 @@ svg {
 
   .cabecera__interior {
     position: relative;
+    flex-wrap: wrap;
   }
 
   .panel__kpis {

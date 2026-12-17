@@ -9,17 +9,16 @@ on:
   push:
     branches: ["main"]
 
-  # En los pull requests solo se ejecutan lint y build, sin desplegar
+  # En los pull requests solo se valida, sin desplegar
   pull_request:
 
-  # Permite lanzarlo a mano desde la pestaña Actions
+  # Permite lanzarlo a mano desde la pestaña Actions. Tambien lo usa el job
+  # "dependabot" para desplegar despues de fusionar.
   workflow_dispatch:
 
-# Permisos del GITHUB_TOKEN que necesita el despliegue en GitHub Pages
+# Por defecto el token solo lee; cada job pide lo que necesita.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Un solo despliegue a la vez; no cancela el que ya esta en curso
 concurrency:
@@ -27,6 +26,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Lint, formato, pruebas unitarias, build y pruebas E2E sobre el export.
+  # Es el check obligatorio de main: si no pasa, no se fusiona ningun PR.
   build:
     runs-on: ubuntu-latest
     steps:
@@ -40,14 +41,20 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Lint
         run: pnpm lint
+      - name: Format
+        run: pnpm format:check
+      - name: Unit tests
+        run: pnpm test
       - name: Build with Next.js
         run: pnpm build
+      - name: Install Chromium for E2E tests
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+      - name: E2E tests
+        run: pnpm test:e2e
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -60,7 +67,44 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Fusiona los PR de Dependabot con actualizaciones de parche o menores de npm en
+  # cuanto "build" pasa. Las versiones mayores se quedan abiertas para revisarlas a
+  # mano. Usa GITHUB_TOKEN con permisos explicitos en el job: el token por defecto
+  # de estos repos solo lee, y Dependabot no tiene acceso a los secretos de Actions.
+  dependabot:
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v3
+      - name: Merge and deploy
+        # Solo dependencias de npm: un PR que toca .github/workflows (las
+        # actualizaciones de Actions) no se puede fusionar con GITHUB_TOKEN,
+        # porque nunca tiene el permiso "workflows". Esas se revisan a mano.
+        if: >-
+          steps.metadata.outputs.package-ecosystem == 'npm_and_yarn' &&
+          (steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-minor')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr merge --squash "$PR_URL"
+          # Un merge hecho con GITHUB_TOKEN no dispara el workflow de push, asi
+          # que el despliegue de main se lanza a mano.
+          gh workflow run nextjs.yml --ref main --repo "$REPO"

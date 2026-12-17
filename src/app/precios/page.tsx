@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Planes } from "@/components/planes";
+import { metadatosDePagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Precios",
-  description:
+export const metadata = metadatosDePagina({
+  titulo: "Precios",
+  descripcion:
     "Tres planes con precio público y comparativa detallada. Cifras ficticias de demostración.",
-};
+  ruta: "/precios/",
+});
 
 const COMPARATIVA = [
   { caracteristica: "Usuarios", inicio: "10", equipo: "50", corporativo: "Ilimitados" },

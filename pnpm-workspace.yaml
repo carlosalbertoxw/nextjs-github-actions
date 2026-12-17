@@ -4,7 +4,11 @@ ignoredOptionalDependencies:
   - sharp
 
 overrides:
-  # GHSA (minimatch <11.0.1, DoS por amplificacion de globparts). ESLint 10 sigue
-  # pidiendo minimatch ^10 via @eslint/config-array; la API de la 11 es compatible.
-  # Quitar cuando ESLint suba la dependencia.
-  minimatch@10: ^11.0.1
+  # Versiones parcheadas de dependencias transitivas del lint con avisos de
+  # seguridad: minimatch <= 11.0.7 (ReDoS y agotamiento de memoria), que piden
+  # ESLint (^11) y typescript-eslint (^10), y cross-spawn < 7.1.1 (inyeccion de
+  # comandos en Windows), que pide ESLint. La API es compatible dentro de cada
+  # mayor. Quitar cuando esas dependencias pidan versiones parcheadas.
+  minimatch@10: ^11.0.8
+  minimatch@11: ^11.0.8
+  cross-spawn@7: ^7.1.1

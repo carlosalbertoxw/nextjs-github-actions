@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { metadatosDePagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Servicios",
-  description:
+export const metadata = metadatosDePagina({
+  titulo: "Servicios",
+  descripcion:
     "Implantación, modelado de indicadores, integraciones y soporte continuo. Contenido ficticio de demostración.",
-};
+  ruta: "/servicios/",
+});
 
 const INTEGRACIONES = [
   "Sistema ERP",
@@ -30,8 +31,8 @@ export default function Servicios() {
           <p className="antetitulo">Servicios</p>
           <h1>Lo que hacemos, sin letra pequeña</h1>
           <p className="entradilla">
-            Cuatro bloques de trabajo. Puedes contratarlos juntos o empezar solo por el primero
-            y decidir después.
+            Cuatro bloques de trabajo. Puedes contratarlos juntos o empezar solo por el primero y
+            decidir después.
           </p>
         </div>
       </section>
@@ -59,8 +60,8 @@ export default function Servicios() {
               <p className="etiqueta">02</p>
               <h2>Modelado de indicadores</h2>
               <p>
-                La parte que casi nadie hace bien. Definimos cada métrica con su fórmula, su dueña
-                y su margen de tolerancia, y lo dejamos escrito donde todos puedan consultarlo.
+                La parte que casi nadie hace bien. Definimos cada métrica con su fórmula, su dueña y
+                su margen de tolerancia, y lo dejamos escrito donde todos puedan consultarlo.
               </p>
               <ul className="lista-marcas">
                 <li>Diccionario de métricas en lenguaje de negocio</li>
@@ -91,8 +92,8 @@ export default function Servicios() {
               <p className="etiqueta">04</p>
               <h2>Soporte y evolución</h2>
               <p>
-                Un canal directo con quien conoce tu implantación, no un formulario que acaba en
-                un ticket genérico. Y una revisión periódica de qué sigue sobrando y qué falta.
+                Un canal directo con quien conoce tu implantación, no un formulario que acaba en un
+                ticket genérico. Y una revisión periódica de qué sigue sobrando y qué falta.
               </p>
               <ul className="lista-marcas">
                 <li>Canal compartido en Slack o Teams</li>
