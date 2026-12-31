@@ -5,10 +5,10 @@ ignoredOptionalDependencies:
 
 overrides:
   # Versiones parcheadas de dependencias transitivas del lint con avisos de
-  # seguridad: minimatch <= 11.0.7 (ReDoS y agotamiento de memoria), que piden
+  # seguridad: minimatch <= 11.0.24 (ReDoS y agotamiento de memoria), que piden
   # ESLint (^11) y typescript-eslint (^10), y cross-spawn < 7.1.1 (inyeccion de
   # comandos en Windows), que pide ESLint. La API es compatible dentro de cada
   # mayor. Quitar cuando esas dependencias pidan versiones parcheadas.
-  minimatch@10: ^11.0.8
-  minimatch@11: ^11.0.8
+  minimatch@10: ^11.0.25
+  minimatch@11: ^11.0.25
   cross-spawn@7: ^7.1.1
